@@ -32,7 +32,7 @@ function open(id){ var d=D[id]; if(!d) return;
    '<div class="ch">'+d.c.map(function(c){return '<span>DentX '+CN[c]+'</span>';}).join("")+(d.l.length?'<span>'+E(d.l.join(" · "))+'</span>':"")+'</div>'+
    list("Eğitim",d.e)+list("Üyelikler ve bilimsel katılımlar",d.m)+
    (d.b.length?'<div class="bio"><h3 style="margin:0">Özgeçmiş</h3>'+d.b.map(function(p){return '<p>'+E(p)+'</p>';}).join("")+'</div>':'<p>Özgeçmiş bilgisi yakında eklenecek.</p>')+
-   '<div class="ft"><a class="btn btn-primary" href="'+target+'" data-close>Randevu Al</a></div></div></div>';
+   '<div class="ft"><a class="btn btn-primary" href="'+target+'" data-close>Randevu Al</a><a class="btn btn-ghost" href="/hekimler/'+id+'">Profilin tamamını gör →</a></div></div></div>';
   dlg.showModal(); document.documentElement.classList.add("dxlock"); var bd=dlg.querySelector(".bd"); if(bd) bd.scrollTop=0; var x=dlg.querySelector(".x"); if(x) x.focus(); }
 document.addEventListener("click",function(e){ var c=e.target.closest(".doc[data-id]"); if(c){ open(c.getAttribute("data-id")); } });
 document.addEventListener("keydown",function(e){ var c=e.target.closest&&e.target.closest(".doc[data-id]"); if(c&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); open(c.getAttribute("data-id")); } });
